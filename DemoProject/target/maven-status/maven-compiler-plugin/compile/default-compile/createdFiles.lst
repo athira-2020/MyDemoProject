@@ -1,0 +1,9 @@
+utilities\FileUploadUtilities.class
+utilities\ScreenShotUtility.class
+pages\LoginPage.class
+utilities\FakerUtility.class
+utilities\ExcelUtility.class
+constant\Constant.class
+utilities\WaitUtility.class
+utilities\PageUtility.class
+pages\MyProjectPractice.class

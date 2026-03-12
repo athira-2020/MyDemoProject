@@ -2,83 +2,74 @@ package utilities;
 
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.Select;
 
 public class PageUtility {
-	//PageUtility is a helper class-used to help page class
+	WebDriver driver;
 
-	//Dropdown methods
-	public void dropDownVisibleText(WebElement element,String text)
-	{
-		Select select=new Select(element);
+	// PageUtility is a helper class-used to help page class
+	// Dropdown methods
+	public void dropDownVisibleText(WebElement element, String text) {
+		Select select = new Select(element);
 		select.selectByVisibleText(text);
 	}
-	
-	public void dropDownIndex(WebElement element,int index)
-	{
-		Select select=new Select(element);
+
+	public void dropDownIndex(WebElement element, int index) {
+		Select select = new Select(element);
 		select.selectByIndex(index);
 	}
 
-	public void dropDownValue(WebElement element,String value)
-	{
-		Select select=new Select(element);
+	public void dropDownValue(WebElement element, String value) {
+		Select select = new Select(element);
 		select.selectByValue(value);
 	}
-	
-	//alert methods
-	public void simpleAlert(WebElement element,String value)
-	{
-		Select select=new Select(element);
-		select.selectByValue(value);
+
+	// alert methods
+	public void simpleAlert() {
+		Alert alert = driver.switchTo().alert();
+		alert.accept();
 	}
-	
-	public void confirmationAlert(WebElement element,String ok,String cancel)
-	{
-		Select select=new Select(element);
-		select.selectByValue(ok);
-		
+
+	public void confirmationAlert() {
+		Alert alert = driver.switchTo().alert();
+		alert.dismiss();
+
 	}
-	
-	public void promptAlert(WebElement element,String ok,String cancel)
-	{
-		Select select=new Select(element);
-		select.selectByValue(ok);
-		
+
+	public void promptAlert(String text) {
+		Alert alert = driver.switchTo().alert();
+		alert.sendKeys(text);
+		alert.accept();
+
 	}
-	
-	//action class
-	public void dragAndDrop(WebElement element,int value)
-	{
-		Select select=new Select(element);
-		select.selectByIndex(0);
+
+	// action class
+	public void dragAndDrop(WebElement drag, WebElement drop) {
+		Actions actions = new Actions(driver);
+		actions.dragAndDrop(drag, drop).perform();
 	}
-	public void rightClick(WebElement element,String value)
-	{
-		Select select=new Select(element);
-		select.selectByValue(value);
+
+	public void rightClick(WebElement input) {
+		Actions actions = new Actions(driver);
+		actions.contextClick(input).perform();
 	}
-	
-	public void mouseOver(WebElement element,String value)
-	{
-		Select select=new Select(element);
-		select.selectByValue(value);
+
+	public void mouseOver(WebElement input) {
+		Actions actions = new Actions(driver);
+		actions.moveToElement(input).perform();
 	}
-	
-	public void click(WebElement element,String value)
-	{
-		Select select=new Select(element);
-		select.selectByValue(value);
+
+	public void click(WebElement input) {
+		Actions actions = new Actions(driver);
+		actions.click(input).perform();
 	}
-	
-	public void doubleClick(WebElement element,String value)
-	{
-		Select select=new Select(element);
-		select.selectByValue(value);
+
+	public void doubleClick(WebElement input) {
+		Actions actions = new Actions(driver);
+		actions.doubleClick(input).perform();
 	}
-	
-	
-	
+
 }

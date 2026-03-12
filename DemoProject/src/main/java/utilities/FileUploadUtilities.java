@@ -10,13 +10,11 @@ import org.openqa.selenium.WebElement;
 
 public class FileUploadUtilities {
 
-	public void fileUploadUsingSendkeys(WebElement element,String path)
-	{
+	public void fileUploadUsingSendkeys(WebElement element, String path) {
 		element.sendKeys(path);
 	}
-	
-	public void fileUploadUsingRobotClass(WebElement element,String path) throws Exception
-	{
+
+	public void fileUploadUsingRobotClass(WebElement element, String path) throws Exception {
 		StringSelection string = new StringSelection(path);
 		Toolkit.getDefaultToolkit().getSystemClipboard().setContents(string, null);
 		Robot robot = new Robot();

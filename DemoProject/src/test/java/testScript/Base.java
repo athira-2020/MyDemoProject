@@ -20,47 +20,34 @@ import utilities.WaitUtility;
 public class Base {
 
 	public WebDriver driver;
-	@BeforeMethod(alwaysRun=true)
+
+	@BeforeMethod(alwaysRun = true)
 	@Parameters("browser")
-	public void browser_launch(String browser) throws Exception
-	{
-		if(browser.equalsIgnoreCase("chrome"))
-		{
-			driver=new ChromeDriver();
-		}
-		else if(browser.equalsIgnoreCase("firefox"))
-		{
-			driver=new FirefoxDriver();
-		}
-		else if(browser.equalsIgnoreCase("edge"))
-		{
-			driver=new EdgeDriver();
-		}
-		else 
-		{
+	public void browser_launch(String browser) throws Exception {
+		if (browser.equalsIgnoreCase("chrome")) {
+			driver = new ChromeDriver();
+		} else if (browser.equalsIgnoreCase("firefox")) {
+			driver = new FirefoxDriver();
+		} else if (browser.equalsIgnoreCase("edge")) {
+			driver = new EdgeDriver();
+		} else {
 			throw new Exception("Invalid Browser");
 		}
 		driver.get("https://groceryapp.uniqassosiates.com/admin");
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(WaitUtility.IMPLICITWAIT));		
-		driver.manage().window().maximize();		
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(WaitUtility.IMPLICITWAIT));
+		driver.manage().window().maximize();
 	}
-	//Why getScreenshot call in after method:because last run is after method,if any one fails we get screenshot
-	@AfterMethod(alwaysRun=true)
+
+	// Why getScreenshot call in after method:because last run is after method,if
+	// any one fails we get screenshot
+	@AfterMethod(alwaysRun = true)
 	public void browserQuitAndClose(ITestResult iTestResult) throws IOException {
-		if(iTestResult.getStatus()==iTestResult.FAILURE) {
-			ScreenShotUtility screenshot=new ScreenShotUtility();
-			screenshot.getScreenshot(driver, iTestResult.getName());//iTestResult-interface,name of failed testcase
+		if (iTestResult.getStatus() == iTestResult.FAILURE) {
+			ScreenShotUtility screenshot = new ScreenShotUtility();
+			screenshot.getScreenshot(driver, iTestResult.getName());// iTestResult-interface,name of failed testcase
 		}
-		
+
 		driver.quit();
 	}
-	
-	
-	
-	
-	
-	
-
-
 
 }

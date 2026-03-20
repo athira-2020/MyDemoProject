@@ -10,7 +10,7 @@ import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.io.FileHandler;
 
-//TakesScreenshot-is an interface used to capture failed testcases screenshot
+//TakesScreenshot-is an interface used to capture failed testcases screenshot or used to 
 
 public class ScreenShotUtility {
 	public void getScreenshot(WebDriver driver, String failedTestcase) throws IOException {

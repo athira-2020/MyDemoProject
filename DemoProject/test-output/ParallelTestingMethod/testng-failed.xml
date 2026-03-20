@@ -6,7 +6,7 @@
     <classes>
       <class name="testScript.LoginTest">
         <methods>
-          <include name="verifyTheUserIsAbleToLoginWithValidCredentials"/>
+          <include name="browserQuitAndClose"/>
           <include name="browser_launch"/>
           <include name="verifyTheUserIsAbleToLoginWithInvalidUsernameInvalidPassword"/>
         </methods>

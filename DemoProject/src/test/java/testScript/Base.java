@@ -1,7 +1,9 @@
 package testScript;
 
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.time.Duration;
+import java.util.Properties;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -14,16 +16,32 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Parameters;
 
+import constant.Constant;
 import utilities.ScreenShotUtility;
 import utilities.WaitUtility;
 
 public class Base {
 
+	public Properties properties;
+	public FileInputStream fileInputStream;
+	
 	public WebDriver driver;
-
+	/*public static ThreadLocal<WebDriver>driver=new ThreadLocal<>() ;
+	public WebDriver getDriver() {
+		return driver.get();
+	}*/
+	
 	@BeforeMethod(alwaysRun = true)
 	@Parameters("browser")
 	public void browser_launch(String browser) throws Exception {
+		try {
+			properties=new Properties();
+			fileInputStream=new FileInputStream(Constant.CONFIGFILE);
+			properties.load(fileInputStream);
+		}
+		catch(Exception e){
+		System.out.println(e);
+		}
 		if (browser.equalsIgnoreCase("chrome")) {
 			driver = new ChromeDriver();
 		} else if (browser.equalsIgnoreCase("firefox")) {
@@ -33,7 +51,8 @@ public class Base {
 		} else {
 			throw new Exception("Invalid Browser");
 		}
-		driver.get("https://groceryapp.uniqassosiates.com/admin");
+		//driver.get("https://groceryapp.uniqassosiates.com/admin");
+		driver.get(properties.getProperty("url"));
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(WaitUtility.IMPLICITWAIT));
 		driver.manage().window().maximize();
 	}
